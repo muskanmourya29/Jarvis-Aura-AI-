@@ -3,3 +3,7 @@
 !.env.example
 .venv/
 __pycache__/
+
+
+# AURA SQLite database
+backend/storage/aura.db
