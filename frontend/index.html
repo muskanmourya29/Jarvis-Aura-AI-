@@ -1,37 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura AI | Personal Assistant</title>
+    <title>AURA AI</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header>
-        <div>
+
+    <div class="app-container">
+
+        <header>
             <h1>AURA <span>AI</span></h1>
-            <p>Your Personal AI Assitant</p>
-        </div>
-        <div class="system-status">
-            <span class="status">System Ready</span>
-        </div>
-        <button class="setting-btn" type="button">Settings</button>
-    </header>
-    <aside>
-        <button>+ New Conversation</button>
-        <nav aria-lebel="Main Navigation">
-        <h2>Workshop</h2>
-        <a href="#dashboard" class="nav-link active">Dashboard</a>
-        <a href="#tasks" class="nav-link">Task & Reminders</a>
-        <a href="#automations" class="nav-link">Automations</a>
-        <a href="#history" class="nav-link">Conversation History</a>
-        <a href="settings" class="nav-link">Settings</a>
-        
-        </nav>
-        <div class="sidebar-footer">
-            <p>AURA AI</p>
-            <P>Personal Workshop</P>
-        </div>
-    </aside>
-    <script src="./app.js" defer></script>
+            <p>Your Personal AI Assistant</p>
+        </header>
+
+        <main>
+            <div class="aura-orb">
+                <div class="orb-inner"></div>
+            </div>
+
+            <h2>Hello, I am AURA.</h2>
+            <p class="subtitle">How can I help you today?</p>
+
+            <div id="chat-box" class="chat-box">
+                <div class="message aura-message">
+                    AURA: Systems online. Ready to assist you.
+                </div>
+            </div>
+
+           <div class="input-area">
+    <input
+        type="text"
+        id="command-input"
+        placeholder="Type your command..."
+    >
+
+    <button id="mic-btn" title="Voice Command">🎙️</button>
+
+    <button id="send-btn">Send</button>
+</div>
+        </main>
+
+        <footer>
+            <p>Powered by AURA AI</p>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>

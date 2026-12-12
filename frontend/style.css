@@ -1,6 +1,176 @@
-h1{
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050816;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
     text-align: center;
-    color:black;
-    font-weight: bolder;
-    font-style: italic;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 35px;
+    letter-spacing: 5px;
+    color: #00d9ff;
+}
+
+header h1 span {
+    color: white;
+}
+
+header p {
+    color: #8295b5;
+    margin-top: 8px;
+}
+
+main {
+    width: 90%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 35px;
+}
+
+.aura-orb {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00d9ff, #063b78, #050816);
+    box-shadow: 0 0 30px #00d9ff,
+                0 0 70px #0077ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: glow 3s infinite alternate;
+}
+
+.orb-inner {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff, #00bfff, #063b78);
+    box-shadow: 0 0 25px #ffffff;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px #00d9ff;
+    }
+
+    to {
+        box-shadow: 0 0 65px #0077ff;
+    }
+}
+
+main h2 {
+    margin-top: 30px;
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #8295b5;
+    margin-top: 10px;
+}
+
+.chat-box {
+    width: 100%;
+    min-height: 150px;
+    max-height: 250px;
+    overflow-y: auto;
+    margin-top: 35px;
+    padding: 15px;
+    border: 1px solid #153b60;
+    border-radius: 12px;
+    background: #0b1225;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.aura-message {
+    background: #102c4a;
+    color: #00d9ff;
+}
+
+.user-message {
+    background: #17233c;
+    color: white;
+    text-align: right;
+}
+
+.input-area {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #17618a;
+    border-radius: 8px;
+    background: #0b1225;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #00d9ff;
+}
+
+button {
+    padding: 14px 22px;
+    background: #00bfff;
+    color: #050816;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #65ddff;
+}
+
+footer {
+    margin-top: auto;
+    padding: 25px;
+    color: #657895;
+    font-size: 13px;
+}
+#mic-btn {
+    padding: 12px 16px;
+    background: #102c4a;
+    color: #00d9ff;
+    border: 1px solid #00d9ff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+#mic-btn:hover {
+    background: #16466e;
 }
