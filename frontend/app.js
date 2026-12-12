@@ -17,6 +17,11 @@ function addMessage(message, className) {
 
 // Send command to AURA backend
 async function sendCommand() {
+    const unlockVoice = new SpeechSynthesisUtterance(" ");
+unlockVoice.volume = 0;
+window.speechSynthesis.speak(unlockVoice);
+    window.speechSynthesis.cancel();
+     window.speechSynthesis.resume();
     const command = commandInput.value.trim();
 
     if (command === "") {
@@ -45,6 +50,7 @@ async function sendCommand() {
         const data = await response.json();
 
         addMessage("AURA: " + data.response, "aura-message");
+        speakResponse(data.response);
 
     } catch (error) {
         addMessage("AURA: Unable to connect to server.", "aura-message");
@@ -125,4 +131,26 @@ if (SpeechRecognition) {
 
 } else {
     console.log("Speech recognition is not supported.");
+}
+
+// AURA speaks its response
+function speakResponse(message) {
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = "en-IN";
+
+    speech.onstart = () => {
+        console.log("VOICE STARTED");
+    };
+
+    speech.onerror = (event) => {
+        console.log("VOICE ERROR:", event.error);
+    };
+
+    speech.onend = () => {
+        console.log("VOICE FINISHED");
+    };
+
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
 }
