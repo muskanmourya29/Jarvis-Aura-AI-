@@ -2,7 +2,7 @@ from datetime import datetime
 
 def process_command(command):
     command=command.lower().strip()
-    if command=="hello":
+    if command in ["hello", "hello aura", "hi", "hi aura", "hey aura"]:
         return "Hello! I am Aura AI.How can I help you?"
     
     elif command=="time":

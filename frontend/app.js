@@ -1,4 +1,4 @@
-
+const micBtn = document.getElementById("mic-btn");
 const commandInput = document.getElementById("command-input");
 const sendBtn = document.getElementById("send-btn");
 const chatBox = document.getElementById("chat-box");
@@ -88,3 +88,41 @@ async function loadHistory() {
 
 // Load history when webpage opens
 loadHistory();
+
+const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    micBtn.addEventListener("click", () => {
+        recognition.start();
+    });
+
+    recognition.onstart = () => {
+        micBtn.textContent = "🔴";
+    };
+
+    recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+
+        commandInput.value = transcript;
+        sendCommand();
+    };
+
+    recognition.onend = () => {
+        micBtn.textContent = "🎙️";
+    };
+
+    recognition.onerror = (event) => {
+        console.error("Voice error:", event.error);
+        micBtn.textContent = "🎙️";
+    };
+
+} else {
+    console.log("Speech recognition is not supported.");
+}
