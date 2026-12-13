@@ -7,3 +7,6 @@ __pycache__/
 
 # AURA SQLite database
 backend/storage/aura.db
+
+# Node.js dependencies
+node_modules/
