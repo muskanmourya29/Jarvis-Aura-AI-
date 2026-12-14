@@ -8,7 +8,10 @@ from backend.storage.database import initialize_database, save_conversation,get_
 app = FastAPI(title="AURA AI APP")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5500"],
+   allow_origins=[
+    "http://127.0.0.1:5500",
+    "https://localhost",
+],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],

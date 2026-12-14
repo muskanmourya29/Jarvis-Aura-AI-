@@ -1,3 +1,11 @@
+import { registerPlugin } from "@capacitor/core";
+import { SpeechRecognition } from "@capacitor-community/speech-recognition";
+
+const Contacts = registerPlugin("Contacts");
+
+console.log("AURA platform:", window.Capacitor.getPlatform());
+console.log("Contacts plugin available:", window.Capacitor.isPluginAvailable("Contacts"));
+
 const micBtn = document.getElementById("mic-btn");
 const commandInput = document.getElementById("command-input");
 const sendBtn = document.getElementById("send-btn");
@@ -17,11 +25,7 @@ function addMessage(message, className) {
 
 // Send command to AURA backend
 async function sendCommand() {
-    const unlockVoice = new SpeechSynthesisUtterance(" ");
-unlockVoice.volume = 0;
-window.speechSynthesis.speak(unlockVoice);
-    window.speechSynthesis.cancel();
-     window.speechSynthesis.resume();
+   
     const command = commandInput.value.trim();
 
     if (command === "") {
@@ -95,46 +99,65 @@ async function loadHistory() {
 // Load history when webpage opens
 loadHistory();
 
-const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+// Native Android speech recognition
+micBtn.addEventListener("click", async () => {
+    try {
+        // Check microphone permission
+        let permission = await SpeechRecognition.checkPermissions();
 
-if (SpeechRecognition) {
-    const recognition = new SpeechRecognition();
+        if (permission.speechRecognition !== "granted") {
+            permission = await SpeechRecognition.requestPermissions();
 
-    recognition.lang = "en-IN";
-    recognition.continuous = false;
-    recognition.interimResults = false;
+            if (permission.speechRecognition !== "granted") {
+                addMessage("AURA: Microphone permission is required.", "aura-message");
+                return;
+            }
+        }
 
-    micBtn.addEventListener("click", () => {
-        recognition.start();
-    });
+        // Check whether speech recognition is available
+        const availability = await SpeechRecognition.available();
 
-    recognition.onstart = () => {
+        if (!availability.available) {
+            addMessage("AURA: Speech recognition is not available.", "aura-message");
+            return;
+        }
+
         micBtn.textContent = "🔴";
-    };
 
-    recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
+        // Open Android's speech recognition dialog
+        const result = await SpeechRecognition.start({
+            language: "en-IN",
+            maxResults: 1,
+            prompt: "Speak your command",
+            popup: true
+        });
 
-        commandInput.value = transcript;
-        sendCommand();
-    };
+        const transcript = result.matches?.[0];
 
-    recognition.onend = () => {
+        if (transcript) {
+            commandInput.value = transcript;
+            await sendCommand();
+        } else {
+            addMessage("AURA: I didn't catch that. Please try again.", "aura-message");
+        }
+
+    } catch (error) {
+        console.error("Speech recognition error:", error);
+        addMessage("AURA: Voice recognition failed. Please try again.", "aura-message");
+    } finally {
         micBtn.textContent = "🎙️";
-    };
-
-    recognition.onerror = (event) => {
-        console.error("Voice error:", event.error);
-        micBtn.textContent = "🎙️";
-    };
-
-} else {
-    console.log("Speech recognition is not supported.");
-}
+    }
+});
 
 // AURA speaks its response
 function speakResponse(message) {
+    if (
+    !("speechSynthesis" in window) ||
+    typeof SpeechSynthesisUtterance === "undefined"
+) {
+    console.log("Speech output is not supported.");
+    return;
+}
     const speech = new SpeechSynthesisUtterance(message);
 
     speech.lang = "en-IN";

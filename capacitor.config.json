@@ -1,5 +1,5 @@
 {
   "appId": "com.muskan.aura",
   "appName": "AURA AI",
-  "webDir": "frontend"
+  "webDir": "frontend/dist"
 }

@@ -1,4 +1,5 @@
 from datetime import datetime
+from backend.skills.whatsapp import prepare_whatsapp_message
 
 def process_command(command):
     command=command.lower().strip()
@@ -12,6 +13,22 @@ def process_command(command):
     elif command=="date":
         current_date=datetime.now().strftime("%d-%m-%Y")
         return f"Today's date is {current_date}"
+
+    elif command.startswith("send whatsapp to "):
+        details = command.replace("send whatsapp to ", "", 1)
+
+        if " saying " not in details:
+            return "Please tell me the recipient and message."
+
+        recipient, message = details.split(" saying ", 1)
+
+        result = prepare_whatsapp_message(recipient, message)
+
+        return (
+            f"Message for {result['recipient']}: "
+            f"{result['message']}. "
+            "Should I open WhatsApp for confirmation?"
+        )
     
     elif command=="help":
         return """
