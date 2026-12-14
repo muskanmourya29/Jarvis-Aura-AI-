@@ -1,5 +1,6 @@
 import { registerPlugin } from "@capacitor/core";
 import { SpeechRecognition } from "@capacitor-community/speech-recognition";
+import { TextToSpeech } from "@capacitor-community/text-to-speech";
 
 const Contacts = registerPlugin("Contacts");
 
@@ -150,30 +151,20 @@ micBtn.addEventListener("click", async () => {
 });
 
 // AURA speaks its response
-function speakResponse(message) {
-    if (
-    !("speechSynthesis" in window) ||
-    typeof SpeechSynthesisUtterance === "undefined"
-) {
-    console.log("Speech output is not supported.");
-    return;
-}
-    const speech = new SpeechSynthesisUtterance(message);
 
-    speech.lang = "en-IN";
+async function speakResponse(message) {
+    try {
+        await TextToSpeech.stop();
 
-    speech.onstart = () => {
-        console.log("VOICE STARTED");
-    };
+        await TextToSpeech.speak({
+            text: message,
+            lang: "en-IN",
+            rate: 1.0,
+            pitch: 1.0,
+            volume: 1.0
+        });
 
-    speech.onerror = (event) => {
-        console.log("VOICE ERROR:", event.error);
-    };
-
-    speech.onend = () => {
-        console.log("VOICE FINISHED");
-    };
-
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(speech);
+    } catch (error) {
+        console.error("Text-to-Speech error:", error);
+    }
 }
